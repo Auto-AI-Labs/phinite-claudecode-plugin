@@ -1,0 +1,17 @@
+{
+  "description": "Phinite: refuse file reads and shell commands that would print a .env file's values (names-only commands stay allowed).",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Bash|Grep|NotebookRead",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for d in \"$CLAUDE_PLUGIN_ROOT\"; do g=\"$d/hooks/env_guard.py\"; if [ -n \"$d\" ] && [ -f \"$g\" ]; then p=$(command -v python3 || command -v python) || break; exec \"$p\" \"$g\" --client claude; fi; done; exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
